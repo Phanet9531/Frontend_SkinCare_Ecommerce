@@ -1,0 +1,169 @@
+@import "tailwindcss";
+@import '@fontsource-variable/playfair-display/wght.css';
+@import '@fontsource-variable/playfair-display/wght-italic.css';
+@import './styles/variables.css';
+@import './styles/reset.css';
+@import './styles/components.css';
+@import './styles/botanical.css';
+
+@font-face {
+  font-family: 'Siemreap';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url('@fontsource/siemreap/files/siemreap-khmer-400-normal.woff2') format('woff2');
+  unicode-range: U+1780-17FF, U+19E0-19FF, U+200C-200D, U+25CC;
+}
+
+@theme static {
+  --breakpoint-xs: 375px;
+  --color-pine: #123D2B;
+  --color-forest: #1F6B45;
+  --color-fresh: #48B978;
+  --color-mint: #DDF3E5;
+  --color-sage: #EDF5EC;
+  --color-cream: #FAFBF7;
+  --color-paper: #FFFFFF;
+  --color-ink: #17251D;
+  --color-muted: #69766E;
+  --color-body: #435B4C;
+  --color-line: #D7E7DC;
+  --font-sans: var(--store-sans);
+  --font-mono: var(--store-serif);
+  --font-serif: var(--store-serif);
+  --font-display: var(--store-serif);
+  --font-fredoka: var(--store-sans);
+  --color-text-main: var(--color-ink);
+  --color-text-muted: var(--color-muted);
+  --color-text-secondary: var(--color-body);
+  --color-primary: var(--color-forest);
+  --color-border: var(--color-line);
+  --color-gold: #C29B38;
+
+}
+
+/* ─── BASE BODY SETTINGS ─── */
+body {
+  background-color: #FAFBF7;
+  color: var(--color-ink);
+  font-family:var(--store-sans);
+  font-variant-numeric: lining-nums;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── MULTILINGUAL TYPOGRAPHY & FONT FALLBACKS ─── */
+html[lang="km"], html[lang="km"] :is(body, input, button, select, textarea) {
+  line-height: 1.75;
+}
+html[lang="km"] :is(h1, h2, h3, h4, h5, h6, .section-title) {
+  line-height: 1.55;
+}
+html[lang="km"] :is(.garden-page h1, .store-home h2) {
+  font-weight: 650;
+}
+html[lang="km"] :is(h1, h2, h3, h4, h5, h6, .section-subtitle, [class*="tracking-"], input, button, select, textarea) {
+  letter-spacing: normal;
+}
+html[lang="zh"], html[lang="zh"] :is(body, input, button, select, textarea) {
+  line-height: 1.58;
+}
+html[lang="zh"] :is(h1, h2, h3, h4, h5, h6) {
+  letter-spacing: .02em;
+}
+
+.brand-logo-title, .brand-logo-title * { font-family: var(--store-serif); }
+.brand-logo-tagline { font-family: var(--store-sans); letter-spacing:.17em; }
+
+/* ─── GLOBAL UTILITIES & TYPOGRAPHY ─── */
+.font-serif,
+.font-display {
+  font-family: var(--store-serif);
+  text-rendering: optimizeLegibility;
+}
+
+.font-sans {
+  font-family: var(--font-sans);
+}
+
+.font-mono {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.text-primary {
+  color: var(--color-primary);
+}
+
+.text-gold {
+  color: var(--color-accent-gold);
+}
+
+.text-muted {
+  color: var(--color-text-muted);
+}
+
+.text-secondary {
+  color: var(--color-text-secondary);
+}
+
+.bg-soft {
+  background-color: var(--color-surface-soft);
+}
+
+.bg-white {
+  background-color: var(--color-surface);
+}
+
+/* ─── SECTION STYLING ─── */
+.section {
+  padding-top: 64px;
+  padding-bottom: 64px;
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+}
+
+.section-header {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 40px;
+}
+
+.section-subtitle {
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-primary);
+  margin-bottom: 8px;
+}
+
+.section-title {
+  font-family: var(--font-serif);
+  font-size: 2.2rem;
+  font-weight: 600;
+  color: var(--color-text-main);
+  line-height: 1.25;
+  margin-bottom: 12px;
+}
+
+@media (max-width: 768px) {
+  .section-title {
+    font-size: 1.75rem;
+  }
+}
+
+.section-desc {
+  color: var(--color-text-secondary);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* ─── BREADCRUMBS (DISABLED GLOBALLY) ─── */
+.breadcrumbs {
+  display: none !important;
+}

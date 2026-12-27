@@ -1,0 +1,217 @@
+/* Shared surfaces and motion. Components retain their own spacing and semantic status colors. */
+:root {
+  --glaze: linear-gradient(146deg, #fffe, #fffffff5 65%, #f3fcf6ee);
+  --green-cta: linear-gradient(145deg, var(--color-forest), var(--color-pine));
+  --lift: 0 16px 42px -22px #123d2b45, 0 3px 10px #123d2b06;
+  --glass-edge: inset 0 1px 0 #fff, 0 8px 28px -15px #123d2b27;
+}
+body { color:var(--color-ink); background-color:var(--color-cream); }
+:where(button, a, select, input, textarea, [tabindex]):focus-visible {
+  outline: 3px solid var(--color-forest); outline-offset:3px;
+}
+#main-content { min-width:0; }
+.garden-page {
+  --bloom:#c1e7cc85;
+  position:relative;
+  isolation:isolate;
+  color:var(--color-ink);
+  background:
+    radial-gradient(ellipse 44% 540px at 97% 0%,var(--bloom),transparent),
+    radial-gradient(ellipse 46% 700px at 2% 42%,#dbefd980,transparent),
+    linear-gradient(150deg,var(--color-cream) 14%,var(--color-sage) 57%,var(--color-cream) 88%);
+}
+.garden-page::before,.garden-page::after {
+  position:absolute; content:""; z-index:-1; pointer-events:none;
+}
+.garden-page::before {
+  inset:0 0 auto auto;
+  width:min(23%,300px); aspect-ratio:1;
+  background:url('../components/home/foliage.svg') left bottom / 96% auto no-repeat;
+  opacity:.115; transform:rotate(180deg); filter:blur(1px);
+}
+.garden-page::after {
+  top: min(24vw,320px); left:2%; width:clamp(60px,11vw,200px); aspect-ratio:1;
+  background:radial-gradient(circle at 40% 33%,#ffffffbd,transparent 36%),linear-gradient(150deg,#bde3c95c,#e4f9e752);
+  border-radius:53% 47% 48% 52%; box-shadow:inset 0 0 18px #fff9; filter:blur(3px);
+}
+.garden-page :where(h1,h2,h3) { text-wrap:pretty; overflow-wrap:anywhere; }
+.garden-page h1, .store-home h2 { letter-spacing:-.03em; font-weight:540; color:var(--color-pine); }
+.garden-page :where(h2,h3,.font-serif):not(.text-white) { letter-spacing:-.015em; }
+:where(.garden-page,.store-home) :is(.text-xs,.text-sm).font-serif { font-family:var(--store-sans); letter-spacing:0; }
+.garden-page .text-xs, .store-home .text-xs { font-size:.8175rem; line-height:1.55; }
+.garden-page p { text-wrap:pretty; }
+.garden-page :where(div,aside,section,form), .store-home section { min-width:0; }
+.botanical-panel,.card,.filter-sidebar-scroll,.garden-page article,.modal-dialog {
+  background:var(--glaze);
+  border:1px solid var(--color-line);
+  border-radius:clamp(18px,1.65vw,28px);
+  box-shadow:var(--glass-edge);
+  transition:border-color .25s, box-shadow .25s;
+}
+.botanical-panel:focus-within,.filter-sidebar-scroll:focus-within {
+  border-color:#b4d7c1;
+}
+:where(.garden-page,.store-home,.overlay,footer,.drawer) :is(a,button):is(.bg-pine,.bg-forest,.btn-primary),
+.btn-primary {
+  background:var(--green-cta);
+  color:white;
+  border-color:transparent;
+  box-shadow:0 5px 12px #123d2b17,inset 0 1px 1px #ffffff4d;
+  transition:box-shadow .23s, translate .23s, background-color .23s;
+}
+:where(.garden-page,.store-home,.overlay,.drawer) :is(a,button).bg-pine:not(:disabled):hover,.btn-primary:hover {
+  translate:0 -2px; box-shadow:0 8px 18px #123d2b2a;
+}
+:where(.garden-page,.store-home,.drawer) :is(a,button):active { scale:.985; }
+.garden-page :where(input:not([type=radio],[type=checkbox],[type=range],[type=file]),textarea,select):not(.border-0),
+.form-input,.form-select,.form-textarea {
+  min-width:0; min-height:42px;
+  border-color:#cddfd2; background-color:#fcfefb; color:var(--color-ink);
+  transition:box-shadow .2s, border-color .2s, background-color .2s;
+}
+.garden-page :is(input,textarea,select)[aria-invalid=true] { border-color:var(--color-danger); }
+.garden-page :is(input,textarea,select):not([type=radio],[type=checkbox],[type=range]):focus, .form-input:focus {
+  background:white; color:var(--color-ink); border-color:var(--color-forest); box-shadow:0 0 0 4px #48b97824;
+}
+.garden-page input { accent-color:var(--color-forest); }
+.garden-page table { font-variant-numeric:tabular-nums; }
+.garden-page th { background:var(--color-sage); color:var(--color-pine); }
+.garden-page tbody tr:hover { background-color:#edf5ec80; }
+.garden-page :where(.overflow-x-auto,.overflow-y-auto) { scrollbar-width:thin; scrollbar-color:#97bda4 transparent; }
+.store-home > section:not(.botanical-hero) { background:linear-gradient(166deg,#fff,var(--color-sage)); }
+.store-home > section:nth-child(odd):not(.botanical-hero) { background:radial-gradient(ellipse at bottom right,#ddf3e585,transparent 65%),var(--color-cream); }
+.store-home > section:last-child { background:linear-gradient(155deg,var(--color-mint),#f2f8ed); }
+.store-home .category-link > div:first-child { background:linear-gradient(145deg,#fff,#c8ead1); box-shadow:var(--lift); }
+.store-home .category-link h3 { font:650 .89rem/1.4 var(--store-sans); text-transform:none; }
+.store-home .category-link:hover > div:first-child { transform:perspective(500px) rotateY(-6deg); }
+.store-footer { background:radial-gradient(ellipse at 0 0,#245b3e,transparent 55%),linear-gradient(150deg,#123d2b,#092b1c); }
+.store-footer .store-logo { width:fit-content; color:white; margin-bottom:1.2rem; }
+.store-footer :is(.text-forest,.text-\[\#8E9C8D\],.text-\[\#A6B2A4\]) { color:#c2d9cb; }
+.store-footer a:hover { color:#fff; }
+.store-footer h3 { font:600 1rem/1.4 var(--store-sans); letter-spacing:.015em; }
+.store-footer svg { flex-shrink:0; }
+.store-footer :is(.lucide-map-pin,.lucide-mail,.lucide-phone) { color:#bbebc8; }
+.store-header { box-shadow:0 4px 22px #123d2b08; }
+.store-links [aria-expanded=true] + div,.store-actions [class*="shadow-xl"],.overlay [role=dialog] {
+  background:linear-gradient(153deg,#fff,#f6fbf7); border-color:var(--color-line); box-shadow:var(--lift);
+}
+.overlay { background-color:#0d302360; backdrop-filter:blur(6px); }
+.overlay input { min-width:0; }
+.overlay .drawer { height:100dvh; }
+.overlay:has(.drawer) ~ [aria-label="Notifications"] { bottom:auto; top:4.25rem; }
+.garden-page .animate-pulse:empty {
+  background:linear-gradient(110deg,#edf5ec,#fff 48%,#ddf3e5);
+  background-size:200% 100%;
+  animation:shimmer 1.8s ease-in-out infinite;
+}
+:where(.garden-page,.store-home) :is(article,a,button):focus-visible { outline:2px solid var(--color-forest); outline-offset:3px; }
+@media (prefers-reduced-motion:no-preference) {
+  .garden-page::after { animation:drifting-orb 12s ease-in-out infinite alternate; }
+  .garden-page::before { animation:canopy 11s ease-in-out infinite alternate; }
+  .garden-page [role=dialog],.overlay [role=dialog],dialog[open]:is(.receipt-dialog,.khqr-dialog) { animation:garden-appear .25s ease-out; }
+  .nav-icon > span { animation:bag-count .34s ease-out; }
+}
+@keyframes garden-appear { from { opacity:0; translate:0 10px; } }
+@keyframes bag-count { 40% { scale:1.22; } }
+@keyframes drifting-orb { to { translate:16px 35px; } }
+@keyframes canopy { to { translate:-3% -3%; } }
+@supports (animation-timeline:view()) {
+  @media (prefers-reduced-motion:no-preference) {
+    .store-home > section:not(.botanical-hero) h2, .garden-page article:not(.product-card),
+    .garden-page .botanical-panel:not(:has(dialog, .fixed, .sticky, form)) {
+      animation: garden-reveal linear both;
+      animation-timeline:view();
+      animation-range:entry 0% entry 24%;
+    }
+  }
+}
+@keyframes garden-reveal { from { opacity:.65; translate:0 12px; } to { opacity:1; translate:none; } }
+@media (max-width:767px) {
+  .garden-page::before { width:40%; }
+  .garden-page :is(input,textarea,select):not([type=radio],[type=checkbox],[type=range]) { font-size:16px; }
+  .garden-page :where(.text-xs) { line-height:1.5; }
+  .store-home > section:not(.botanical-hero) { padding-block:38px; }
+  .store-home > section:not(.botanical-hero) h2 { font-size:clamp(1.5rem,6vw,2rem); }
+  .store-footer { overflow-wrap:anywhere; }
+}
+@media (prefers-reduced-motion:reduce) {
+  *, *::before,*::after { animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; scroll-behavior:auto!important; }
+}
+@media print {
+  .garden-page { background:white; }
+  .garden-page::before,.garden-page::after { content:none; }
+}
+
+/* Reading, accounts and checkout */
+[data-section=blog] article:hover { box-shadow:var(--lift); border-color:#aecbb5; }
+[data-section=blog] article h2,[data-section=blog] article h3,.article-reader h2 { font-family:var(--store-serif); color:var(--color-pine); }
+[data-section=blog] article img { transition:scale .6s; }
+[data-section=blog] article:hover img { scale:1.04; }
+.article-reader { background:linear-gradient(155deg,#edf5ec,#fff 30%); }
+.article-reader p { line-height:1.78; }
+.garden-page section.bg-pine { background:radial-gradient(ellipse at 90% 0%,#287a51,transparent 65%),var(--color-pine); }
+.garden-page section.bg-pine :is(h2,h3) { color:white; }
+.garden-page section.bg-pine input:not(:focus) { background-color:#ffffff19; border-color:#fff5; color:white; }
+[data-section=about] .garden-page, [data-section=contact] .garden-page { --bloom:#c3e1ad85; }
+[data-section=faq] .garden-page button[aria-expanded] { text-align:left; min-height:52px; }
+:is([data-section=terms],[data-section$="-policy"]) .botanical-panel { line-height:1.72; }
+:is([data-section=terms],[data-section$="-policy"]) h2 { color:var(--color-pine); }
+:is([data-section=login],[data-section=register],[data-section=forgot-password],[data-section=reset-password],[data-section=auth]) .garden-page {
+  background:url('../components/home/silk.svg') bottom center / 100% 56% no-repeat,
+    radial-gradient(ellipse at 40% 38%,#fff 8%,#f6fbef96 49%,transparent 68%),linear-gradient(130deg,#d1e7cd,#e4f3dc,#bcddc7);
+}
+:is([data-section=login],[data-section=register],[data-section=forgot-password],[data-section=reset-password],[data-section=auth]) .botanical-panel {
+  background:#ffffffdd; border:1px solid #fffe; box-shadow:0 21px 75px -22px #123d2b42;
+  backdrop-filter:blur(12px); border-radius:28px;
+}
+:is([data-section=login],[data-section=register]) .garden-page::before { opacity:.38; }
+:is([data-section=login],[data-section=register]) .garden-page::after {
+  background: url('../components/home/foliage.svg') left bottom / contain no-repeat;
+  left:0; top:auto; bottom:0; width:min(28%,420px); opacity:.6; filter:blur(1px); border-radius:0; box-shadow:none;
+}
+.account-pass > div:first-child { background:linear-gradient(120deg,#fffffff0,#e6f5e9 64%,#cdefd8); }
+.account-pass nav { background:#fffd; padding-block:14px; }
+.account-pass nav a { font-weight:600; }
+.account-pass nav a:hover:not([aria-current]) { background:var(--color-sage); }
+[data-section=account] .garden-page,[data-section=wishlist] .garden-page { --bloom:#b7ded787; }
+[data-section=account] table td { vertical-align:middle; }
+:is([data-section=cart],[data-section=checkout],[data-section=track]) .garden-page {
+  background:linear-gradient(140deg,#edf7ef,transparent 43%),linear-gradient(20deg,#edf5ec,#fafbf7);
+}
+[data-section=checkout] .garden-page > div > header h1,[data-section=cart] .section-title { font-size:clamp(1.7rem,3vw,2.55rem); }
+[data-section=checkout] form section.botanical-panel > div:first-child > span:first-child {
+  background:var(--green-cta); color:white; box-shadow:0 3px 8px #1f6b4526;
+}
+[data-section=checkout] form section.botanical-panel > div:first-child h2 { font-family:var(--store-serif); font-size:1.24rem; }
+[data-section=checkout] form .botanical-panel.lg\:sticky { background:linear-gradient(#fff,#f6fcf8); box-shadow:var(--lift); }
+[data-section=track] .card { box-shadow:var(--lift); }
+@media (max-width:639px) {
+  .account-pass nav { padding:10px; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .account-pass nav a { white-space:normal; padding:9px; gap:6px; font-size:.78rem; }
+  .account-pass nav a svg { flex:none; }
+  .account-pass > div:first-child { gap:12px; padding:16px; }
+  .garden-page :is(h1,h2,h3) { overflow-wrap:anywhere; }
+}
+
+/* Dialog contents keep their individual panel widths and scrolling. */
+body:has(.botanical-dialog[open], .quick-look[open]) { overflow:hidden; }
+.botanical-dialog {
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100dvh;
+  max-width:none;
+  max-height:none;
+  margin:0;
+  padding:clamp(12px,3vw,28px);
+  background:none;
+  color:var(--color-ink);
+  border:none;
+  overscroll-behavior:contain;
+}
+.botanical-dialog[open] { display:flex; }
+.botanical-dialog::backdrop { background:#072b1b99; backdrop-filter:blur(6px); }
+.botanical-dialog > div { margin:auto; flex-shrink:0; }
+@media (prefers-reduced-motion:no-preference) {
+  .botanical-dialog[open] > div { animation:garden-appear .22s ease-out; }
+}

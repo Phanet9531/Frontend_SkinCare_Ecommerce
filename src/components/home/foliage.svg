@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 225">
+  <defs>
+    <linearGradient id="light" x1="0" x2=".92" y1=".75" y2=".18">
+      <stop stop-color="#133f19"/><stop offset=".28" stop-color="#418024"/><stop offset=".62" stop-color="#72b326"/><stop offset="1" stop-color="#b9dc50"/>
+    </linearGradient>
+    <linearGradient id="shade" x1=".15" x2="1" y1=".75" y2="0">
+      <stop stop-color="#16491b"/><stop offset=".55" stop-color="#44820d"/><stop offset="1" stop-color="#8ec830"/>
+    </linearGradient>
+    <linearGradient id="rim" x1=".2" y1="1" x2=".8" y2="0">
+      <stop stop-color="#609636"/><stop offset=".55" stop-color="#dfefa3"/><stop offset="1" stop-color="#ebf6b7"/>
+    </linearGradient>
+    <g id="leaf">
+      <path d="M1 147C-6 69 30 4 148 1 110 35 123 96 1 147" fill="url(#light)"/>
+      <path d="M1 147Q59 43 148 1C110 35 123 96 1 147" fill="url(#shade)"/>
+      <path d="M1 147Q59 43 148 1Q60 46 1 147" fill="url(#rim)" opacity=".85"/>
+      <path d="M23 113Q17 86 26 59M42 88Q36 68 51 34M61 67Q58 46 76 21M83 47Q83 31 98 11M108 28L117 6M23 113Q58 110 75 96M42 88Q79 87 99 68M61 67Q100 59 110 50M83 47L123 31M108 28L132 18" stroke="#efffa1" stroke-opacity=".3" fill="none" stroke-width=".9"/>
+    </g>
+  </defs>
+  <use href="#leaf" transform="translate(-42 88) rotate(-25 0 147) scale(1.32 1)"/>
+  <use href="#leaf" transform="translate(4 57) rotate(21 0 147) scale(.85 1.12)"/>
+  <path d="M0 214Q120 62 247 188C168 166 111 243 0 214" fill="url(#light)"/>
+  <path d="M0 214Q122 115 247 188C168 166 111 243 0 214" fill="url(#shade)"/>
+  <path d="M0 214Q122 115 247 188Q124 118 0 214" fill="url(#rim)"/>
+  <use href="#leaf" transform="translate(-23 89) rotate(46 0 147) scale(1.03 .81)" opacity=".96"/>
+  <use href="#leaf" transform="translate(-62 61) rotate(-10 0 147) scale(.9 1.28)" />
+</svg>

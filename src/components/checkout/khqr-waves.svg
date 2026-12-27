@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 244">
+  <defs>
+    <linearGradient id="mist" x1="0" y1="0" x2=".9" y2="1">
+      <stop stop-color="#c2efda" stop-opacity=".04"/>
+      <stop offset="1" stop-color="#69cfa4" stop-opacity=".22"/>
+    </linearGradient>
+    <linearGradient id="grass" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#008579" stop-opacity=".25"/>
+      <stop offset=".55" stop-color="#a0e992" stop-opacity=".57"/>
+      <stop offset="1" stop-color="#5ac858"/>
+    </linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2=".6" y2="1">
+      <stop stop-color="#60da62"/>
+      <stop offset=".6" stop-color="#00a259"/>
+      <stop offset="1" stop-color="#005d59"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#mist)" d="M120 244C392 222 449 140 660 10V244Z"/>
+  <path fill="url(#mist)" d="M160 244C390 170 482 228 660 61V244Z"/>
+  <path fill="url(#grass)" opacity=".7" d="M72 244C278 152 450 244 660 90V244Z"/>
+  <path fill="url(#grass)" opacity=".65" d="M193 244C402 158 527 230 660 96V244Z"/>
+  <path fill="url(#sea)" d="M325 244C452 184 524 212 660 144V244Z"/>
+  <path fill="#006344" opacity=".3" d="M447 244Q574 176 660 94V244Z"/>
+</svg>

@@ -1,0 +1,439 @@
+import React, { useState, useEffect, useRef } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { useAuth } from '../../context/AuthContext';
+import { useCurrency } from '../../context/CurrencyContext';
+import { useLanguage } from '../../i18n/LanguageContext';
+import { getLocalizedCategoryName } from '../../utils/categoryLocalization';
+import CustomerAvatar from '../auth/CustomerAvatar';
+import useNavigationCategories from './useNavigationCategories';
+import StoreLogo from '../layout/StoreLogo';
+import {
+  X,
+  Search,
+  User,
+  Package,
+  MapPin,
+  LogOut,
+  HelpCircle,
+  Percent,
+  ChevronDown,
+  ArrowRight,
+} from 'lucide-react';
+
+export default function MobileMenu({ onClose, onOpenSearch }) {
+  const location = useLocation();
+  const path = location.pathname;
+  const searchParams = new URLSearchParams(location.search);
+  const filterParam = searchParams.get('filter');
+  const promotionParam = searchParams.get('promotion');
+  const brandParam = searchParams.get('brand');
+  const categoryParam = searchParams.get('category_id');
+
+  const isHomeActive = path === '/';
+  const isOffersActive =
+    path === '/offers' ||
+    (path === '/shop' && (promotionParam === '1' || filterParam === 'promotion'));
+  const isCategoriesActive =
+    (path === '/shop' ||
+      path === '/categories' ||
+      path.startsWith('/product/') ||
+      path.startsWith('/products/')) &&
+    !isOffersActive;
+  const isAboutActive = path === '/about';
+  const isBlogActive = path.startsWith('/blog') || path.startsWith('/journal');
+  const isTrackActive = path === '/track' || path.startsWith('/tracking');
+  const isContactActive = path === '/contact';
+  const isFaqActive = path === '/faq';
+
+  const categories = useNavigationCategories();
+  const [isCategoriesOpen, setIsCategoriesOpen] = useState(Boolean(isCategoriesActive && categoryParam));
+  const dialog = useRef(null);
+
+  const { customer, isAuthenticated, logout } = useAuth();
+  const { currency, setCurrency } = useCurrency();
+  const { language, setLanguage, availableLanguages, t } = useLanguage();
+
+  useEffect(() => {
+    const drawer = dialog.current;
+    const previous = document.body.style.overflow;
+    drawer.showModal();
+    document.body.style.overflow = 'hidden';
+
+    return () => {
+      drawer.close();
+      document.body.style.overflow = previous;
+    };
+  }, []);
+
+  const handleLinkClick = () => {
+    onClose();
+  };
+
+  return (
+    <dialog ref={dialog} className="nav-dialog" onCancel={onClose}
+            onClick={event => { if (event.target === dialog.current) onClose(); }}
+            aria-label="Mobile Navigation Menu"
+    >
+      <div className="store-drawer p-5 flex flex-col justify-between min-h-full">
+        <div>
+          {/* Header */}
+          <div className="flex items-center justify-between pb-4 border-b border-line mb-4">
+            <StoreLogo onClick={handleLinkClick} />
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close menu"
+              className="p-1.5 rounded-full text-muted hover:text-pine hover:bg-cream cursor-pointer transition-colors"
+            >
+              <X size={20} />
+            </button>
+          </div>
+
+          {/* Quick Search Trigger button */}
+          <button
+            type="button"
+            onClick={() => {
+              onClose();
+              onOpenSearch();
+            }}
+            className="w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-cream border border-line text-xs text-muted mb-5 cursor-pointer text-left hover:border-forest/50 transition-colors"
+          >
+            <Search size={15} className="text-forest" />
+            <span>{t('header.search_placeholder')}</span>
+          </button>
+
+          {/* Main Navigation Links */}
+          <nav className="flex flex-col gap-1 mb-5">
+            {/* 1. Home */}
+            <Link
+              to="/"
+              onClick={handleLinkClick}
+              className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm transition-all duration-150 ${
+                isHomeActive
+                  ? 'bg-[#eaf6e5] text-[#24602c] font-semibold border border-[#24602c]/25 shadow-2xs'
+                  : 'text-pine hover:bg-cream font-medium border border-transparent'
+              }`}
+            >
+              <span>{t('nav.home')}</span>
+              {isHomeActive && (
+                <span className="w-1.5 h-1.5 rounded-full bg-[#24602c] shadow-xs" />
+              )}
+            </Link>
+
+            {/* 2. Categories Accordion Toggle */}
+            <div className="flex flex-col">
+              <button
+                type="button"
+                onClick={() => setIsCategoriesOpen((prev) => !prev)}
+                className={`w-full px-3.5 py-2.5 rounded-xl text-sm transition-all duration-150 flex items-center justify-between cursor-pointer text-left ${
+                  isCategoriesActive
+                    ? 'bg-[#eaf6e5] text-[#24602c] font-semibold border border-[#24602c]/25 shadow-2xs'
+                    : isCategoriesOpen
+                    ? 'bg-cream text-pine font-medium border border-line'
+                    : 'text-pine hover:bg-cream font-medium border border-transparent'
+                }`}
+                aria-expanded={isCategoriesOpen}
+              >
+                <div className="flex items-center gap-2">
+                  <span className="font-medium">{t('nav.categories')}</span>
+                  {isCategoriesActive && (
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#24602c] shadow-xs" />
+                  )}
+                </div>
+                <ChevronDown
+                  size={16}
+                  className={`text-muted transition-transform duration-200 ${
+                    isCategoriesOpen ? 'rotate-180 text-[#24602c]' : ''
+                  }`}
+                />
+              </button>
+
+              {/* Collapsible Categories List */}
+              {isCategoriesOpen && (
+                <div className="pl-3 pr-1 py-1.5 flex flex-col gap-0.5 border-l-2 border-[#24602c]/30 my-1 ml-4 animate-[fadeIn_0.15s_ease-out]">
+                  <Link
+                    to="/shop"
+                    onClick={handleLinkClick}
+                    className={`px-2.5 py-2 rounded-lg text-xs transition-colors flex items-center justify-between ${
+                      path === '/shop' && !categoryParam && !brandParam && !promotionParam
+                        ? 'bg-[#eaf6e5] text-[#24602c] font-bold border border-[#24602c]/25'
+                        : 'font-semibold text-[#24602c] hover:bg-[#eaf6e5]'
+                    }`}
+                  >
+                    <span>{t('nav.all_formulations') || 'All Formulations'}</span>
+                    <ArrowRight size={12} />
+                  </Link>
+
+                  {categories.map((cat) => {
+                    const isThisCatActive =
+                      isCategoriesActive && String(categoryParam) === String(cat.id);
+                    return (
+                      <Link
+                        key={cat.id || cat.name}
+                        to={`/shop?category_id=${cat.id}`}
+                        onClick={handleLinkClick}
+                        className={`px-2.5 py-1.5 rounded-lg text-xs transition-colors flex items-center justify-between ${
+                          isThisCatActive
+                            ? 'bg-[#eaf6e5] text-[#24602c] font-bold border border-[#24602c]/25'
+                            : 'text-body hover:text-pine hover:bg-cream'
+                        }`}
+                      >
+                        <span>{getLocalizedCategoryName(cat, language)}</span>
+                        {cat.products_count > 0 ? (
+                          <span
+                            className={`text-[10px] ${
+                              isThisCatActive ? 'text-[#24602c] font-semibold' : 'text-muted'
+                            }`}
+                          >
+                            ({cat.products_count})
+                          </span>
+                        ) : (
+                          <span className="text-[10px] text-muted opacity-50">→</span>
+                        )}
+                      </Link>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+
+            {/* 3. Offers */}
+            <Link
+              to="/shop?promotion=1"
+              onClick={handleLinkClick}
+              className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm transition-all duration-150 ${
+                isOffersActive
+                  ? 'bg-[#eaf6e5] text-[#24602c] font-bold border border-[#24602c]/30 shadow-2xs'
+                  : 'text-[#24602c] hover:bg-[#eaf6e5]/60 font-semibold border border-transparent'
+              }`}
+            >
+              <div className="flex items-center gap-2">
+                <Percent size={14} />
+                <span>{t('nav.offers') || 'Offers'}</span>
+                {isOffersActive && (
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#24602c] shadow-xs" />
+                )}
+              </div>
+              <span className="px-1.5 py-0.5 rounded-full text-[9px] font-bold tracking-wider uppercase bg-[#df3558] text-white leading-none shadow-2xs">
+                {t('common.sale') || 'SALE'}
+              </span>
+            </Link>
+
+            {/* 5. About Us */}
+            <Link
+              to="/about"
+              onClick={handleLinkClick}
+              className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm transition-all duration-150 ${
+                isAboutActive
+                  ? 'bg-[#eaf6e5] text-[#24602c] font-semibold border border-[#24602c]/25 shadow-2xs'
+                  : 'text-pine hover:bg-cream font-medium border border-transparent'
+              }`}
+            >
+              <span>{t('nav.about_us') || 'About Us'}</span>
+              {isAboutActive && (
+                <span className="w-1.5 h-1.5 rounded-full bg-[#24602c] shadow-xs" />
+              )}
+            </Link>
+
+            {/* 6. Blog */}
+            <Link
+              to="/blog"
+              onClick={handleLinkClick}
+              className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm transition-all duration-150 ${
+                isBlogActive
+                  ? 'bg-[#eaf6e5] text-[#24602c] font-semibold border border-[#24602c]/25 shadow-2xs'
+                  : 'text-pine hover:bg-cream font-medium border border-transparent'
+              }`}
+            >
+              <span>{t('nav.blog') || 'Blog'}</span>
+              {isBlogActive && (
+                <span className="w-1.5 h-1.5 rounded-full bg-[#24602c] shadow-xs" />
+              )}
+            </Link>
+
+            <div className="h-px bg-line my-2" />
+
+            {/* Track Order */}
+            <Link
+              to="/track"
+              onClick={handleLinkClick}
+              className={`flex items-center justify-between px-3.5 py-2 rounded-xl text-xs transition-colors ${
+                isTrackActive
+                  ? 'bg-[#eaf6e5] text-[#24602c] font-semibold border border-[#24602c]/20'
+                  : 'text-body hover:text-pine hover:bg-cream'
+              }`}
+            >
+              <div className="flex items-center gap-2">
+                <Package size={14} />
+                <span>{t('announcement.track_order')}</span>
+              </div>
+              {isTrackActive && (
+                <span className="w-1.5 h-1.5 rounded-full bg-[#24602c] shadow-xs" />
+              )}
+            </Link>
+
+            {/* Contact */}
+            <Link
+              to="/contact"
+              onClick={handleLinkClick}
+              className={`flex items-center justify-between px-3.5 py-2 rounded-xl text-xs transition-colors ${
+                isContactActive
+                  ? 'bg-[#eaf6e5] text-[#24602c] font-semibold border border-[#24602c]/20'
+                  : 'text-body hover:text-pine hover:bg-cream'
+              }`}
+            >
+              <div className="flex items-center gap-2">
+                <HelpCircle size={14} />
+                <span>{t('nav.contact')}</span>
+              </div>
+              {isContactActive && (
+                <span className="w-1.5 h-1.5 rounded-full bg-[#24602c] shadow-xs" />
+              )}
+            </Link>
+
+            {/* FAQ */}
+            <Link
+              to="/faq"
+              onClick={handleLinkClick}
+              className={`flex items-center justify-between px-3.5 py-2 rounded-xl text-xs transition-colors ${
+                isFaqActive
+                  ? 'bg-[#eaf6e5] text-[#24602c] font-semibold border border-[#24602c]/20'
+                  : 'text-body hover:text-pine hover:bg-cream'
+              }`}
+            >
+              <div className="flex items-center gap-2">
+                <HelpCircle size={14} />
+                <span>{t('nav.faq')}</span>
+              </div>
+              {isFaqActive && (
+                <span className="w-1.5 h-1.5 rounded-full bg-[#24602c] shadow-xs" />
+              )}
+            </Link>
+          </nav>
+        </div>
+
+        {/* Account and Currency footer */}
+        <div className="pt-4 border-t border-line mt-auto">
+          {isAuthenticated ? (
+            <div className="flex flex-col gap-1.5 mb-4">
+              <Link
+                to="/account/profile"
+                onClick={handleLinkClick}
+                className="flex items-center gap-2.5 p-2 rounded-xl bg-cream border border-line no-underline hover:border-forest/40 transition-colors"
+              >
+                <div className="w-8 h-8 rounded-full overflow-hidden bg-mint text-forest border border-forest/25 flex items-center justify-center font-bold text-xs shrink-0 shadow-2xs">
+                  <CustomerAvatar customer={customer} />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <div className="text-xs font-semibold text-pine truncate">
+                    {customer?.name}
+                  </div>
+                  <div className="text-[10px] text-muted truncate">
+                    {customer?.email}
+                  </div>
+                </div>
+              </Link>
+              <Link
+                to="/account/profile"
+                onClick={handleLinkClick}
+                className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs text-body hover:bg-cream"
+              >
+                <User size={13} className="text-forest" />
+                <span>{t('account.profile_security') || 'Profile & Photo'}</span>
+              </Link>
+              <Link
+                to="/account/orders"
+                onClick={handleLinkClick}
+                className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs text-body hover:bg-cream"
+              >
+                <Package size={13} />
+                <span>{t('nav.orders')}</span>
+              </Link>
+              <Link
+                to="/account/addresses"
+                onClick={handleLinkClick}
+                className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs text-body hover:bg-cream"
+              >
+                <MapPin size={13} />
+                <span>{t('nav.addresses')}</span>
+              </Link>
+              <button
+                type="button"
+                onClick={() => {
+                  logout();
+                  handleLinkClick();
+                }}
+                className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs text-[#A64444] hover:bg-[#F9EFEF] text-left cursor-pointer mt-1"
+              >
+                <LogOut size={13} />
+                <span>{t('nav.sign_out')}</span>
+              </button>
+            </div>
+          ) : (
+            <div className="mb-4">
+              <Link
+                to="/login"
+                onClick={handleLinkClick}
+                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-pine hover:bg-forest text-white text-xs font-semibold tracking-wide transition-colors no-underline cursor-pointer"
+                style={{ backgroundColor: 'var(--color-pine)', color: '#FFFFFF' }}
+              >
+                <User size={14} className="text-[#DCE2DA]" />
+                <span className="text-white font-medium">{t('nav.sign_in')}</span>
+              </Link>
+            </div>
+          )}
+
+          {/* Language Switcher */}
+          <div className="flex justify-between items-center mb-2.5 pt-2.5 border-t border-line">
+            <span className="text-[11px] text-muted">{t('common.language')}</span>
+            <div className="flex gap-1">
+              {availableLanguages.map((l) => (
+                <button
+                  key={l.code}
+                  type="button"
+                  onClick={() => setLanguage(l.code)}
+                  className={`px-2 py-0.5 rounded-full text-[11px] font-medium transition-all cursor-pointer ${
+                    language === l.code
+                      ? 'bg-forest text-white shadow-2xs'
+                      : 'bg-cream border border-line text-muted'
+                  }`}
+                >
+                  {l.code === 'km' ? 'KH' : l.short}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Currency Switcher */}
+          <div className="flex justify-between items-center">
+            <span className="text-[11px] text-muted">{t('common.currency')}</span>
+            <div className="flex gap-1.5">
+              <button
+                type="button"
+                onClick={() => setCurrency('USD')}
+                className={`px-2.5 py-0.5 rounded-full text-[11px] font-medium transition-all cursor-pointer ${
+                  currency === 'USD'
+                    ? 'bg-forest text-white shadow-2xs'
+                    : 'bg-cream border border-line text-muted'
+                }`}
+              >
+                USD ($)
+              </button>
+              <button
+                type="button"
+                onClick={() => setCurrency('KHR')}
+                className={`px-2.5 py-0.5 rounded-full text-[11px] font-medium transition-all cursor-pointer ${
+                  currency === 'KHR'
+                    ? 'bg-forest text-white shadow-2xs'
+                    : 'bg-cream border border-line text-muted'
+                }`}
+              >
+                KHR (៛)
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </dialog>
+  );
+}

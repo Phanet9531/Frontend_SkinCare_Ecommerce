@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 500" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="back" x1=".6" x2=".65" y1=".4" y2=".9">
+      <stop stop-color="#fafff6"/><stop offset=".47" stop-color="#cbdfba"/><stop offset="1" stop-color="#dcebd2"/>
+    </linearGradient>
+    <linearGradient id="front" x1=".38" x2=".33" y1=".25" y2=".9">
+      <stop stop-color="#fbfff9"/><stop offset=".25" stop-color="#e0f0d7"/><stop offset=".6" stop-color="#b4d1a4"/><stop offset="1" stop-color="#e9f4e4"/>
+    </linearGradient>
+    <linearGradient id="right" x1=".87" x2="1" y1=".12" y2=".6">
+      <stop stop-color="#f5fff4"/><stop offset=".52" stop-color="#bdd7ab"/><stop offset="1" stop-color="#eef5e4"/>
+    </linearGradient>
+    <filter id="blur" x="-10%" width="120%" y="-10%" height="125%"><feGaussianBlur stdDeviation="4"/></filter>
+  </defs>
+  <g filter="url(#blur)">
+    <path fill="url(#back)" d="M-20 480C600 410 546 175 1004 259S1510 244 1620 57V530H-20Z"/>
+    <path fill="url(#right)" d="M798 522C1246 452 1384 128 1630 227V530Z"/>
+    <path fill="url(#front)" d="M-20 271C722 123 674 620 1463 402L1620 428V530H-20Z"/>
+    <path fill="url(#right)" d="M823 536C1194 427 1320 244 1630 327V540Z"/>
+    <path fill="url(#back)" d="M-20 415Q451 251 1057 527H-20Z"/>
+  </g>
+</svg>

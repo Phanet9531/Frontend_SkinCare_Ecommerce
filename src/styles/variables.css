@@ -1,0 +1,76 @@
+:root {
+  /* ─── EXACT SPECIFICATION COLOR SYSTEM ─── */
+  --color-primary: var(--color-forest);
+  --color-primary-hover: var(--color-pine);
+  --color-primary-dark: var(--color-pine);
+  --color-primary-light: var(--color-mint);
+  --color-primary-subtle: var(--color-sage);
+
+  --color-bg: var(--color-cream);
+  --color-surface: var(--color-paper);
+  --color-surface-soft: var(--color-sage);
+  --color-surface-hover: var(--color-mint);
+
+  --color-text-main: var(--color-ink);
+  --color-text-secondary: var(--color-body);
+  --color-text-muted: var(--color-muted);
+  --color-text-inverse: #FFFFFF;
+
+  --color-border: var(--color-line);
+  --color-border-subtle: #E3EEE6;
+  --color-border-hover: #ABC9B6;
+
+  /* Semantic Feedback (Restrained & Harmonious) */
+  --color-success: #4E7C59;
+  --color-success-bg: #EFF5F0;
+  --color-warning: #996E2E;
+  --color-warning-bg: #FAF5EB;
+  --color-danger: #A64444;
+  --color-danger-bg: #F9EFEF;
+  --color-info: #486E85;
+  --color-info-bg: #EDF3F7;
+
+  /* Accent Gold for limited luxury badges */
+  --color-accent: #C29B38;
+  --color-accent-gold: #C29B38;
+  --color-accent-gold-light: #F9F5EE;
+
+  /* ─── TYPOGRAPHY ─── */
+  /* Choose by glyph so mixed product names keep the same fonts in every language. */
+  --font-khmer: 'Siemreap', 'Khmer Sangam MN', 'Leelawadee UI', 'Khmer UI';
+  --font-chinese: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei';
+  --store-serif: 'Playfair Display Variable', var(--font-khmer), var(--font-chinese), Georgia, serif;
+  --store-sans: var(--store-serif);
+  --font-fredoka: var(--store-serif);
+  --font-sans: var(--store-serif);
+  --font-serif: var(--store-serif);
+  --font-display: var(--store-serif);
+
+  /* ─── RESTRAINED ELEVATIONS & SHADOWS ─── */
+  --shadow-none: none;
+  --shadow-xs: 0 1px 3px rgba(31, 37, 32, 0.03);
+  --shadow-sm: 0 2px 8px rgba(31, 37, 32, 0.04), 0 1px 2px rgba(31, 37, 32, 0.02);
+  --shadow-md: 0 6px 16px rgba(31, 37, 32, 0.06), 0 1px 3px rgba(31, 37, 32, 0.02);
+  --shadow-lg: 0 12px 28px rgba(31, 37, 32, 0.08), 0 3px 6px rgba(31, 37, 32, 0.03);
+  --shadow-xl: 0 20px 42px rgba(31, 37, 32, 0.1);
+  --shadow-drawer: -6px 0 28px rgba(31, 37, 32, 0.09);
+
+  /* ─── REFINED RADII (MODERN LUXURY) ─── */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 24px;
+  --radius-full: 9999px;
+
+  /* ─── TRANSITIONS ─── */
+  --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 0.24s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 0.38s cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* ─── LAYOUT ─── */
+  --header-height: 72px;
+  --announcement-height: 38px;
+  --container-max: 100%;
+}

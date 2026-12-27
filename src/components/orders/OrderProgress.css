@@ -1,0 +1,100 @@
+.order-progress {
+  --marker-size: 36px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  isolation: isolate;
+  text-align: center;
+  color: #5a6358;
+  font-size: 0.82rem;
+  line-height: 1.3;
+}
+
+.order-progress li {
+  position: relative;
+  overflow-wrap: anywhere;
+  padding: 0 3px;
+}
+
+.order-progress li + li::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: calc(var(--marker-size) / 2 - 1px);
+  right: 50%;
+  width: 100%;
+  height: 2px;
+  background: var(--color-border);
+}
+
+.order-marker {
+  width: var(--marker-size);
+  height: var(--marker-size);
+  margin: 0 auto 7px;
+  border-radius: 50%;
+  border: 2px solid var(--color-border);
+  background: white;
+  display: grid;
+  place-items: center;
+}
+
+.order-progress .is-reached {
+  font-weight: 700;
+  color: var(--color-text-main);
+}
+
+.order-progress li.is-reached::before,
+.order-progress .is-reached .order-marker {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: white;
+}
+
+.order-progress [aria-current] .order-marker {
+  box-shadow: 0 0 0 4px rgb(113 133 107 / 20%);
+}
+
+.order-progress small {
+  display: block;
+  margin-top: 3px;
+  font-size: 0.72rem;
+  font-weight: 400;
+  color: #646d61;
+}
+
+.order-progress.is-compact {
+  --marker-size: 26px;
+  font-size: 0.7rem;
+}
+
+@media (max-width: 540px) {
+  .order-progress:not(.is-compact) {
+    grid-template-columns: 1fr;
+    text-align: left;
+  }
+
+  .order-progress:not(.is-compact) li {
+    display: grid;
+    grid-template-columns: var(--marker-size) 1fr;
+    column-gap: 14px;
+    padding: 0;
+  }
+
+  .order-progress:not(.is-compact) li + li {
+    padding-top: 20px;
+  }
+
+  .order-progress:not(.is-compact) li + li::before {
+    top: calc(var(--marker-size) / -2);
+    left: calc(var(--marker-size) / 2 - 1px);
+    width: 2px;
+    height: 100%;
+  }
+
+  .order-progress:not(.is-compact) .order-marker {
+    grid-row: span 2;
+    margin: 0;
+  }
+}
